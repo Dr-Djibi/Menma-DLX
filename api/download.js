@@ -5,6 +5,7 @@ import { getTikTokData } from '../lib/extractors/tiktok.js';
 import { getFacebookData } from '../lib/extractors/facebook.js';
 import { getInstagramData } from '../lib/extractors/instagram.js';
 import { getTwitterData } from '../lib/extractors/twitter.js';
+import { getPinterestData } from '../lib/extractors/pinterest.js';
 
 // Tenant Keys (multi-client : bot, site, app)
 const getTenantKeys = () => process.env.TENANT_KEYS
@@ -26,11 +27,12 @@ const ERROR_CODES = {
 function detectPlatform(url) {
     if (!url || typeof url !== 'string') return null;
     const u = url.toLowerCase();
-    if (/youtube\.com|youtu\.be/.test(u))       return 'YouTube';
-    if (/tiktok\.com/.test(u))                   return 'TikTok';
-    if (/instagram\.com/.test(u))                return 'Instagram';
-    if (/facebook\.com|fb\.watch/.test(u))       return 'Facebook';
-    if (/twitter\.com|x\.com/.test(u))           return 'Twitter';
+    if (/youtube\.com|youtu\.be/.test(u))                                          return 'YouTube';
+    if (/tiktok\.com/.test(u))                                                      return 'TikTok';
+    if (/instagram\.com/.test(u))                                                   return 'Instagram';
+    if (/facebook\.com|fb\.watch|fb\.me/.test(u))                                   return 'Facebook';
+    if (/twitter\.com|x\.com|fxtwitter\.com|vxtwitter\.com|fixupx\.com/.test(u))    return 'Twitter';
+    if (/pinterest\.com|pin\.it/.test(u))                                           return 'Pinterest';
     return null;
 }
 
@@ -56,7 +58,7 @@ export default async function handler(req, res) {
         }
     }
 
-    const { url, format = 'video', quality = 'hd' } = req.body || {};
+    const { url, format = 'video', quality = '720p' } = req.body || {};
 
     if (!url || typeof url !== 'string' || !url.startsWith('http')) {
         return res.status(400).json({ success: false, error: "URL invalide ou manquante.", code: ERROR_CODES.INVALID_URL });
@@ -66,7 +68,7 @@ export default async function handler(req, res) {
     if (!platform) {
         return res.status(400).json({
             success: false,
-            error: 'Plateforme non supportée. Plateformes acceptées : YouTube, TikTok, Instagram, Facebook, Twitter/X.',
+            error: 'Plateforme non supportée. Plateformes acceptées : YouTube, TikTok, Instagram, Facebook, Twitter/X, Pinterest.',
             code: ERROR_CODES.PLATFORM_UNSUPPORTED,
         });
     }
@@ -84,6 +86,7 @@ export default async function handler(req, res) {
                 case 'Instagram':  return await getInstagramData(url, format);
                 case 'Facebook':   return await getFacebookData(url, format);
                 case 'Twitter':    return await getTwitterData(url);
+                case 'Pinterest':  return await getPinterestData(url);
                 default:           throw new Error(`Plateforme inconnue : ${platform}`);
             }
         })();
