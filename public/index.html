@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>OmniDL — Téléchargeur Média Universel</title>
     <meta name="description" content="Téléchargeur média universel haute qualité — TikTok, YouTube, Instagram, Facebook, Pinterest, Twitter/X">
     <link rel="manifest" href="/manifest.json">
@@ -13,7 +13,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/style.css">
 </head>
 
@@ -23,9 +23,9 @@
 
     <!-- Bannière presse-papier automatique -->
     <div class="clipboard-banner hidden" id="clipboardBanner" role="region" aria-label="Lien détecté dans le presse-papier">
-        <span class="clipboard-text" id="clipboardBannerText">🔗 Lien détecté</span>
+        <span class="clipboard-text" id="clipboardBannerText">Lien détecté</span>
         <div class="clipboard-actions">
-            <button type="button" id="clipboardBannerBtn" class="clipboard-cta">Coller & Télécharger</button>
+            <button type="button" id="clipboardBannerBtn" class="clipboard-cta">Coller &amp; Télécharger</button>
             <button type="button" class="clipboard-banner-close" id="clipboardBannerClose" aria-label="Fermer la bannière">✕</button>
         </div>
     </div>
@@ -35,27 +35,44 @@
     <main class="container glass">
         <header>
             <div class="header-row">
-                <h1 class="logo">Omni<span class="logo-accent">DL</span></h1>
+                <div class="brand-group">
+                    <h1 class="logo">Omni<span class="logo-accent">DL</span></h1>
+                    <span class="api-status-pill" aria-label="Statut de l'API">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        En ligne
+                    </span>
+                </div>
                 <div class="header-actions">
                     <button type="button" class="header-icon-btn" id="shareAppBtn" title="Partager l'application" aria-label="Partager l'application">🔗</button>
                     <button type="button" class="header-icon-btn" id="themeToggle" title="Changer le thème" aria-label="Basculer entre mode sombre et clair">☀️</button>
                 </div>
             </div>
-            <p class="subtitle">TikTok · YouTube · Instagram · Facebook · Pinterest · X</p>
+            <p class="subtitle">Téléchargement rapide sans filigrane · 720p / HD &amp; Audio MP3</p>
+
+            <!-- Puces plateformes épurées -->
+            <ul class="platform-pills" aria-label="Plateformes supportées">
+                <li>TikTok</li>
+                <li>YouTube</li>
+                <li>Instagram</li>
+                <li>Facebook</li>
+                <li>Pinterest</li>
+                <li>X / Twitter</li>
+            </ul>
+
             <div class="dl-counter" id="dlCounter" aria-label="Statistiques de téléchargements">
-                <span class="counter-badge">🔥 <span id="dlCount">0</span> téléchargements</span>
+                <span class="counter-badge"><span id="dlCount">0</span> téléchargements réalisés</span>
             </div>
         </header>
 
-        <form id="downloadForm">
+        <form id="downloadForm" novalidate>
             <div class="input-wrap">
-                <input type="url" id="urlInput" placeholder="Colle le lien de la vidéo ou audio…" aria-label="URL du média à télécharger" autocomplete="off" autocorrect="off" spellcheck="false" required>
+                <input type="url" id="urlInput" placeholder="Colle un lien vidéo ou audio…" aria-label="URL du média à télécharger" autocomplete="off" autocorrect="off" spellcheck="false" required>
                 <div class="input-actions">
                     <button type="button" id="clearBtn" class="icon-control-btn hidden" title="Effacer le champ" aria-label="Effacer le lien">✕</button>
                     <button type="button" id="pasteBtn" class="icon-control-btn" title="Coller depuis le presse-papier" aria-label="Coller le lien depuis le presse-papier">📋</button>
                 </div>
             </div>
-            
+
             <div id="platformHint" class="platform-hint" aria-live="polite"></div>
 
             <!-- Sélecteur de format segmenté -->
@@ -69,7 +86,7 @@
                 <input type="checkbox" id="formatToggle" class="hidden" aria-hidden="true">
             </div>
 
-            <!-- Sélecteur de qualité (affiché pour YouTube / options) -->
+            <!-- Sélecteur de qualité -->
             <div class="quality-wrap" id="qualityWrap">
                 <div class="quality-group" id="qualityVideo">
                     <button type="button" class="quality-btn active" data-q="hd">1080p / HD</button>
@@ -84,7 +101,7 @@
             </div>
 
             <button type="submit" id="submitBtn" class="primary-btn">
-                <span class="btn-text">⬇️ Obtenir le média</span>
+                <span class="btn-text">Obtenir le média</span>
                 <span class="loader hidden" aria-hidden="true"></span>
             </button>
 
@@ -101,31 +118,31 @@
                 <div class="platform-badge" id="platformBadge"></div>
                 <span class="media-type-tag" id="mediaTypeTag">MP4</span>
             </div>
-            
+
             <p id="videoTitle" class="video-title"></p>
-            
+
             <div id="thumbWrap" class="thumb-wrap hidden"></div>
 
             <!-- Actions principales -->
             <div class="action-buttons">
                 <a id="downloadLink" href="#" class="download-btn" download>
-                    <span class="download-icon">💾</span>
+                    <span class="download-icon" aria-hidden="true">⬇️</span>
                     <span id="downloadBtnText">Télécharger le fichier</span>
                 </a>
-                
+
                 <div class="secondary-actions">
                     <a id="previewLink" href="#" class="secondary-btn" target="_blank" rel="noopener noreferrer" title="Ouvrir dans un nouvel onglet">
-                        👁️ Ouvrir le flux
+                        Ouvrir le flux
                     </a>
                     <button type="button" id="copyLinkBtn" class="secondary-btn" title="Copier le lien direct">
-                        📋 Copier le lien
+                        Copier le lien
                     </button>
                 </div>
             </div>
 
-            <!-- Carrousel / Multi-médias (Instagram/TikTok/Pinterest) -->
+            <!-- Carrousel / Multi-médias -->
             <div id="allMediaContainer" class="all-media-container hidden">
-                <span class="all-media-heading">Médiathèque du post :</span>
+                <span class="all-media-heading">Médiathèque du post</span>
                 <div id="allMediaList" class="media-grid"></div>
             </div>
         </div>
@@ -135,14 +152,14 @@
         <!-- Historique des téléchargements -->
         <section class="history-section hidden" id="historyWrap">
             <div class="history-header">
-                <h2 class="section-title">🕒 Récents</h2>
+                <h2 class="section-title">Récents</h2>
                 <button type="button" id="clearHistoryBtn" class="clear-history-btn" title="Vider l'historique" aria-label="Vider l'historique">Vider</button>
             </div>
             <div class="history-gallery" id="historyGallery"></div>
         </section>
 
         <footer>
-            <p>Conçu avec précision · <span class="author-tag">Dr Djibi</span> · <span id="year"></span></p>
+            <p>Propulsé par Menma DLX · <span class="author-tag">Dr Djibi</span> · <span id="year"></span></p>
         </footer>
     </main>
 
