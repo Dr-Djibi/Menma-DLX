@@ -7,7 +7,7 @@
     <title>Menma DLX — Téléchargeur Média</title>
     <meta name="description" content="Téléchargeur média compact et rapide sans filigrane — TikTok, YouTube, Instagram, Facebook, Pinterest, X">
     <link rel="manifest" href="/manifest.json">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='100%25' stop-color='%230d9488'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='36' height='36' rx='10' fill='url(%23g)'/%3E%3Cpath d='M18 9v13m0 0l-5.5-5.5M18 22l5.5-5.5M11 26.5h14' stroke='%23052e16' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2334d399'/%3E%3Cstop offset='100%25' stop-color='%230d9488'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='36' height='36' rx='10' fill='url(%23g)'/%3E%3Cpath d='M18 9v12.5m0 0-5-5M18 21.5l5-5M11 26.5h14' stroke='%23052e16' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
     <meta name="theme-color" content="#09090b" id="metaThemeColor">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -25,19 +25,28 @@
                         mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
                     },
                     colors: {
-                        obsidian: {
-                            950: '#09090b',
-                            900: '#111114',
-                            850: '#16161a',
-                            800: '#1c1c21',
-                        },
-                        brand: {
-                            400: '#34d399',
-                            500: '#10b981',
-                            600: '#059669',
-                            700: '#047857',
-                            950: '#052e16',
-                        },
+                        background: 'var(--background)',
+                        foreground: 'var(--foreground)',
+                        card: 'var(--card)',
+                        'card-foreground': 'var(--card-foreground)',
+                        popover: 'var(--popover)',
+                        primary: 'var(--primary)',
+                        'primary-foreground': 'var(--primary-foreground)',
+                        secondary: 'var(--secondary)',
+                        'secondary-foreground': 'var(--secondary-foreground)',
+                        muted: 'var(--muted)',
+                        'muted-foreground': 'var(--muted-foreground)',
+                        accent: 'var(--accent)',
+                        'accent-foreground': 'var(--accent-foreground)',
+                        destructive: 'var(--destructive)',
+                        border: 'var(--border)',
+                        input: 'var(--input)',
+                        ring: 'var(--ring)',
+                    },
+                    borderRadius: {
+                        lg: 'var(--radius)',
+                        md: 'calc(var(--radius) - 2px)',
+                        sm: 'calc(var(--radius) - 4px)',
                     },
                 },
             },
@@ -46,21 +55,21 @@
     <link rel="stylesheet" href="/style.css">
 </head>
 
-<body class="min-h-screen w-full flex flex-col items-center justify-center px-3 py-4 sm:py-6 font-sans antialiased overflow-x-hidden">
+<body class="min-h-screen w-full flex flex-col items-center justify-center px-3 py-4 sm:py-6 font-sans antialiased overflow-x-hidden bg-background text-foreground">
     <!-- Subtle ambient washes -->
     <div class="ambient-glow glow-top" aria-hidden="true"></div>
     <div class="ambient-glow glow-bottom" aria-hidden="true"></div>
 
-    <!-- Clipboard detection banner -->
+    <!-- Clipboard Banner (shadcn Alert/Banner style) -->
     <div class="clipboard-banner hidden" id="clipboardBanner" role="region" aria-label="Lien détecté dans le presse-papier">
         <div class="flex items-center gap-2 min-w-0">
-            <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0" aria-hidden="true"></span>
-            <span class="text-xs font-medium truncate" id="clipboardBannerText">Lien détecté</span>
+            <span class="size-2 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
+            <span class="text-xs font-medium truncate text-foreground" id="clipboardBannerText">Lien détecté</span>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" id="clipboardBannerBtn" class="clipboard-cta cursor-pointer">Télécharger</button>
-            <button type="button" class="clipboard-banner-close cursor-pointer" id="clipboardBannerClose" aria-label="Fermer la bannière">
-                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <button type="button" id="clipboardBannerBtn" class="btn btn-primary btn-xs cursor-pointer">Télécharger</button>
+            <button type="button" class="btn btn-ghost btn-icon-xs cursor-pointer" id="clipboardBannerClose" aria-label="Fermer la bannière">
+                <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M18 6 6 18M6 6l12 12"/>
                 </svg>
             </button>
@@ -69,43 +78,44 @@
 
     <canvas id="confettiCanvas" aria-hidden="true"></canvas>
 
-    <!-- Main compact card -->
-    <main class="app-card w-full max-w-[392px] sm:max-w-[416px] rounded-2xl p-4 sm:p-5 flex flex-col gap-3.5">
-        <!-- Compact Header -->
-        <header class="flex flex-col gap-2.5">
+    <!-- shadcn Card Shell -->
+    <main class="shadcn-card w-full max-w-[400px] sm:max-w-[424px] flex flex-col">
+        <!-- CardHeader -->
+        <header class="flex flex-col gap-3 p-4 pb-3 sm:p-5 sm:pb-3.5">
             <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2.5 min-w-0">
-                    <!-- New Menma DLX geometric logo -->
-                    <div class="logo-mark shrink-0 w-9 h-9 rounded-[11px] flex items-center justify-center" aria-hidden="true">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
-                            <path d="M12 3.5L12 14.5" stroke="#052e16" stroke-width="2.6" stroke-linecap="round"/>
-                            <path d="M7 10.5L12 15.5L17 10.5" stroke="#052e16" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M5.5 19.5L18.5 19.5" stroke="#052e16" stroke-width="2.4" stroke-linecap="round"/>
+                    <!-- Brand Logo Mark -->
+                    <div class="logo-mark shrink-0 size-9 rounded-[11px] flex items-center justify-center" aria-hidden="true">
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 3.5v11" stroke="#052e16" stroke-width="2.6" stroke-linecap="round"/>
+                            <path d="m7 10.5 5 5 5-5" stroke="#052e16" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M5.5 19.5h13" stroke="#052e16" stroke-width="2.4" stroke-linecap="round"/>
                         </svg>
                     </div>
                     <div class="flex flex-col min-w-0 leading-none">
                         <div class="flex items-center gap-1.5">
-                            <h1 class="text-[1.15rem] font-extrabold tracking-tight brand-wordmark">
-                                Menma<span class="brand-accent">DLX</span>
+                            <h1 class="text-[1.1rem] font-extrabold tracking-tight text-foreground">
+                                Menma<span class="text-brand">DLX</span>
                             </h1>
-                            <span class="status-pill inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[10px] font-semibold tracking-wide uppercase" aria-label="Statut de l'API">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
-                                Live
+                            <span class="shadcn-badge badge-success" aria-label="Statut de l'API">
+                                <span class="size-1.5 rounded-full bg-current" aria-hidden="true"></span>
+                                API Live
                             </span>
                         </div>
-                        <p class="text-[11px] muted-text mt-1 truncate">Sans filigrane · Vidéo HD &amp; Audio MP3</p>
+                        <p class="text-[11px] text-muted-foreground mt-1 truncate">Sans filigrane · HD &amp; Audio MP3</p>
                     </div>
                 </div>
 
+                <!-- Header Icon Buttons (shadcn Button variant="outline" size="icon") -->
                 <div class="flex items-center gap-1 shrink-0">
-                    <button type="button" class="icon-btn w-10 h-10 rounded-xl flex items-center justify-center cursor-pointer" id="shareAppBtn" title="Partager l'application" aria-label="Partager l'application">
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <button type="button" class="btn btn-outline btn-icon cursor-pointer" id="shareAppBtn" title="Partager l'application" aria-label="Partager l'application">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
                             <path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/>
                         </svg>
                     </button>
-                    <button type="button" class="icon-btn w-10 h-10 rounded-xl flex items-center justify-center cursor-pointer" id="themeToggle" title="Changer le thème" aria-label="Basculer entre mode sombre et clair">
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <button type="button" class="btn btn-outline btn-icon cursor-pointer" id="themeToggle" title="Changer le thème" aria-label="Basculer entre mode sombre et clair">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <circle cx="12" cy="12" r="4"/>
                             <path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2m-15.66 6.66-1.41 1.41M19.07 4.93l-1.41 1.41"/>
                         </svg>
@@ -113,175 +123,256 @@
                 </div>
             </div>
 
-            <!-- Compact platforms strip -->
-            <ul class="flex flex-wrap items-center gap-1 text-[10.5px] font-medium" aria-label="Plateformes supportées">
-                <li class="chip">TikTok</li>
-                <li class="chip">YouTube</li>
-                <li class="chip">Instagram</li>
-                <li class="chip">Facebook</li>
-                <li class="chip">Pinterest</li>
-                <li class="chip">X</li>
-                <li class="ml-auto inline-flex items-center gap-1 font-mono text-[10px] counter-pill" id="dlCounter" aria-label="Téléchargements réalisés">
+            <!-- Official Brand Platform Badges + Counter -->
+            <ul class="flex flex-wrap items-center gap-1" aria-label="Plateformes supportées">
+                <li class="platform-chip" title="TikTok">
+                    <svg class="size-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1Z"/>
+                    </svg>
+                    <span>TikTok</span>
+                </li>
+                <li class="platform-chip" title="YouTube">
+                    <svg class="size-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2C0 8.07 0 12 0 12s0 3.93.5 5.8a3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14c.5-1.87.5-5.8.5-5.8s0-3.93-.5-5.8ZM9.6 15.6V8.4l6.24 3.6-6.24 3.6Z"/>
+                    </svg>
+                    <span>YT</span>
+                </li>
+                <li class="platform-chip" title="Instagram">
+                    <svg class="size-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+                    </svg>
+                    <span>IG</span>
+                </li>
+                <li class="platform-chip" title="Facebook">
+                    <svg class="size-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                    </svg>
+                    <span>FB</span>
+                </li>
+                <li class="platform-chip" title="Pinterest">
+                    <svg class="size-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12.017 2C6.486 2 2 6.486 2 12.017c0 4.242 2.636 7.868 6.356 9.318-.088-.792-.167-2.006.035-2.869.182-.78 1.172-4.97 1.172-4.97s-.299-.6-.299-1.486c0-1.391.806-2.429 1.81-2.429.853 0 1.265.641 1.265 1.409 0 .858-.546 2.14-.828 3.33-.236.995.5 1.807 1.48 1.807 1.778 0 3.144-1.874 3.144-4.58 0-2.393-1.72-4.068-4.176-4.068-2.845 0-4.516 2.135-4.516 4.34 0 .859.331 1.781.745 2.281a.3.3 0 0 1 .069.288l-.278 1.133c-.044.183-.145.223-.335.134-1.249-.581-2.03-2.407-2.03-3.874 0-3.154 2.292-6.052 6.608-6.052 3.469 0 6.165 2.473 6.165 5.776 0 3.447-2.173 6.22-5.19 6.22-1.013 0-1.965-.525-2.291-1.148l-.623 2.378c-.226.869-.835 1.958-1.244 2.621.937.29 1.931.446 2.962.446 5.531 0 10.017-4.486 10.017-10.017C22.034 6.486 17.548 2 12.017 2z"/>
+                    </svg>
+                    <span>Pin</span>
+                </li>
+                <li class="platform-chip" title="X / Twitter">
+                    <svg class="size-2.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                    </svg>
+                    <span>X</span>
+                </li>
+                <li class="ml-auto shadcn-badge badge-secondary font-mono" id="dlCounter" aria-label="Téléchargements réalisés">
+                    <svg class="size-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 3v12m0 0-4-4m4 4 4-4M5 19h14"/>
+                    </svg>
                     <span id="dlCount">0</span>
-                    <span>DL</span>
                 </li>
             </ul>
         </header>
 
-        <!-- Compact Form -->
-        <form id="downloadForm" class="flex flex-col gap-2.5" novalidate>
-            <div class="relative flex items-center">
-                <svg class="input-leading-icon w-4 h-4 absolute left-3 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
-                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
-                </svg>
-                <input
-                    type="url"
-                    id="urlInput"
-                    class="url-input w-full h-11 rounded-xl pl-9 pr-[82px] text-[13.5px] outline-none"
-                    placeholder="Colle un lien vidéo ou audio…"
-                    aria-label="URL du média à télécharger"
-                    autocomplete="off"
-                    autocorrect="off"
-                    spellcheck="false"
-                    required
-                >
-                <div class="absolute right-1 flex items-center gap-0.5">
-                    <button type="button" id="clearBtn" class="input-action-btn w-9 h-9 rounded-lg flex items-center justify-center cursor-pointer hidden" title="Effacer le champ" aria-label="Effacer le lien">
-                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M18 6 6 18M6 6l12 12"/>
+        <div class="shadcn-separator" role="separator"></div>
+
+        <!-- CardContent -->
+        <div class="flex flex-col gap-3 p-4 sm:p-5">
+            <form id="downloadForm" class="flex flex-col gap-2.5" novalidate>
+                <!-- Field Label -->
+                <div class="flex items-center justify-between">
+                    <label for="urlInput" class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                        Lien du média
+                    </label>
+                    <div id="platformHint" class="platform-hint text-[11px] font-medium flex items-center gap-1" aria-live="polite"></div>
+                </div>
+
+                <!-- shadcn InputGroup -->
+                <div class="input-group flex items-center h-11 rounded-lg px-1">
+                    <span class="pl-2 pr-1 text-muted-foreground shrink-0" aria-hidden="true">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
                         </svg>
+                    </span>
+                    <input
+                        type="url"
+                        id="urlInput"
+                        class="flex-1 min-w-0 h-full bg-transparent px-1.5 text-[13.5px] text-foreground placeholder:text-muted-foreground outline-none"
+                        placeholder="https://tiktok.com/... ou youtube.com/..."
+                        aria-label="URL du média à télécharger"
+                        autocomplete="off"
+                        autocorrect="off"
+                        spellcheck="false"
+                        required
+                    >
+                    <div class="flex items-center gap-0.5 shrink-0">
+                        <button type="button" id="clearBtn" class="btn btn-ghost btn-icon-xs cursor-pointer hidden" title="Effacer le champ" aria-label="Effacer le lien">
+                            <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M18 6 6 18M6 6l12 12"/>
+                            </svg>
+                        </button>
+                        <button type="button" id="pasteBtn" class="btn btn-secondary btn-icon-xs cursor-pointer" title="Coller depuis le presse-papier" aria-label="Coller le lien depuis le presse-papier">
+                            <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect width="8" height="4" x="8" y="2" rx="1" ry="1"/>
+                                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- shadcn Tabs / ToggleGroup Format -->
+                <div class="tabs-list grid grid-cols-2" role="radiogroup" aria-label="Format du média">
+                    <button type="button" class="tabs-trigger active cursor-pointer" id="btnFormatVideo" role="radio" aria-checked="true">
+                        <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m22 8-6 4 6 4V8Z"/>
+                            <rect width="14" height="12" x="2" y="6" rx="2" ry="2"/>
+                        </svg>
+                        <span>Vidéo MP4</span>
                     </button>
-                    <button type="button" id="pasteBtn" class="input-action-btn w-9 h-9 rounded-lg flex items-center justify-center cursor-pointer" title="Coller depuis le presse-papier" aria-label="Coller le lien depuis le presse-papier">
-                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <rect width="8" height="4" x="8" y="2" rx="1" ry="1"/>
-                            <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+                    <button type="button" class="tabs-trigger cursor-pointer" id="btnFormatAudio" role="radio" aria-checked="false">
+                        <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M9 18V5l12-2v13"/>
+                            <circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
                         </svg>
+                        <span>Audio MP3</span>
                     </button>
+                    <input type="checkbox" id="formatToggle" class="hidden" aria-hidden="true">
                 </div>
-            </div>
 
-            <div id="platformHint" class="platform-hint text-[11px] font-medium px-1" aria-live="polite"></div>
-
-            <!-- Compact Format Segmented Control -->
-            <div class="segmented-control grid grid-cols-2 p-1 rounded-xl gap-1" role="radiogroup" aria-label="Format du média">
-                <button type="button" class="segmented-btn active h-9 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer" id="btnFormatVideo" role="radio" aria-checked="true">
-                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <rect width="18" height="14" x="3" y="5" rx="2"/>
-                        <path d="m10 9 5 3-5 3V9Z"/>
-                    </svg>
-                    <span>Vidéo</span>
-                </button>
-                <button type="button" class="segmented-btn h-9 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer" id="btnFormatAudio" role="radio" aria-checked="false">
-                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M9 18V5l12-2v13"/>
-                        <circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
-                    </svg>
-                    <span>Audio</span>
-                </button>
-                <input type="checkbox" id="formatToggle" class="hidden" aria-hidden="true">
-            </div>
-
-            <!-- Quality Selector (shown for YouTube) -->
-            <div class="quality-wrap" id="qualityWrap">
-                <div class="grid grid-cols-3 gap-1.5" id="qualityVideo">
-                    <button type="button" class="quality-btn active h-8 rounded-lg text-[11px] font-semibold font-mono cursor-pointer" data-q="hd">1080p HD</button>
-                    <button type="button" class="quality-btn h-8 rounded-lg text-[11px] font-semibold font-mono cursor-pointer" data-q="sd">720p SD</button>
-                    <button type="button" class="quality-btn h-8 rounded-lg text-[11px] font-semibold font-mono cursor-pointer" data-q="360p">360p</button>
+                <!-- Quality ToggleGroup (YouTube) -->
+                <div class="quality-wrap" id="qualityWrap">
+                    <div class="grid grid-cols-3 gap-1.5" id="qualityVideo" role="group" aria-label="Qualité vidéo">
+                        <button type="button" class="quality-btn active cursor-pointer" data-q="hd">1080p HD</button>
+                        <button type="button" class="quality-btn cursor-pointer" data-q="sd">720p SD</button>
+                        <button type="button" class="quality-btn cursor-pointer" data-q="360p">360p</button>
+                    </div>
+                    <div class="grid grid-cols-3 gap-1.5 hidden" id="qualityAudio" role="group" aria-label="Qualité audio">
+                        <button type="button" class="quality-btn active cursor-pointer" data-q="320k">320 kbps</button>
+                        <button type="button" class="quality-btn cursor-pointer" data-q="192k">192 kbps</button>
+                        <button type="button" class="quality-btn cursor-pointer" data-q="128k">128 kbps</button>
+                    </div>
                 </div>
-                <div class="grid grid-cols-3 gap-1.5 hidden" id="qualityAudio">
-                    <button type="button" class="quality-btn active h-8 rounded-lg text-[11px] font-semibold font-mono cursor-pointer" data-q="320k">320 kbps</button>
-                    <button type="button" class="quality-btn h-8 rounded-lg text-[11px] font-semibold font-mono cursor-pointer" data-q="192k">192 kbps</button>
-                    <button type="button" class="quality-btn h-8 rounded-lg text-[11px] font-semibold font-mono cursor-pointer" data-q="128k">128 kbps</button>
-                </div>
-            </div>
 
-            <!-- Primary CTA -->
-            <button type="submit" id="submitBtn" class="primary-btn w-full h-11 rounded-xl text-[13.5px] font-bold flex items-center justify-center gap-2 cursor-pointer">
-                <span class="btn-text inline-flex items-center gap-1.5">
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/>
-                    </svg>
-                    <span>Obtenir le média</span>
-                </span>
-                <span class="loader hidden" aria-hidden="true"></span>
-            </button>
-
-            <!-- Compact Progress Bar -->
-            <div class="progress-wrap hidden" id="progressWrap" aria-live="polite">
-                <div class="progress-bar" id="progressBar"></div>
-                <span class="progress-label text-xs font-medium" id="progressLabel">Connexion au serveur…</span>
-            </div>
-        </form>
-
-        <!-- Result Card -->
-        <div id="resultCard" class="result-card hidden flex flex-col gap-2.5 pt-3" aria-live="polite">
-            <div class="flex items-center justify-between gap-2">
-                <div class="platform-badge text-[11px] font-semibold px-2 py-0.5 rounded-full" id="platformBadge"></div>
-                <span class="media-type-tag font-mono text-[10px] font-bold px-2 py-0.5 rounded-md uppercase" id="mediaTypeTag">MP4</span>
-            </div>
-
-            <p id="videoTitle" class="text-[13px] font-semibold leading-snug line-clamp-2 break-words"></p>
-
-            <div id="thumbWrap" class="thumb-wrap hidden"></div>
-
-            <div class="flex flex-col gap-1.5">
-                <a id="downloadLink" href="#" class="download-btn w-full h-11 rounded-xl text-[13px] font-bold flex items-center justify-center gap-1.5 no-underline cursor-pointer" download>
-                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                        <polyline points="7 10 12 15 17 10"/>
-                        <line x1="12" x2="12" y1="15" y2="3"/>
-                    </svg>
-                    <span id="downloadBtnText">Télécharger le fichier</span>
-                </a>
-
-                <div class="grid grid-cols-2 gap-1.5">
-                    <a id="previewLink" href="#" class="secondary-btn h-9 rounded-lg text-[11.5px] font-medium flex items-center justify-center gap-1.5 no-underline cursor-pointer" target="_blank" rel="noopener noreferrer" title="Ouvrir dans un nouvel onglet">
-                        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-                            <polyline points="15 3 21 3 21 9"/>
-                            <line x1="10" x2="21" y1="14" y2="3"/>
+                <!-- shadcn Primary Button -->
+                <button type="submit" id="submitBtn" class="btn btn-primary w-full h-11 cursor-pointer">
+                    <span class="btn-text inline-flex items-center gap-2">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/>
                         </svg>
-                        <span>Ouvrir</span>
+                        <span>Obtenir le média</span>
+                    </span>
+                    <span class="loader hidden" aria-hidden="true"></span>
+                </button>
+
+                <!-- shadcn Progress -->
+                <div class="progress-wrap hidden flex flex-col gap-1.5 pt-0.5" id="progressWrap" aria-live="polite">
+                    <div class="flex items-center justify-between text-[11px] font-medium">
+                        <span class="text-muted-foreground" id="progressLabel">Connexion au serveur…</span>
+                        <span class="font-mono text-brand text-[10px]" id="progressPct">10%</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                </div>
+            </form>
+
+            <!-- shadcn Alert (Error) -->
+            <div id="errorMsg" class="shadcn-alert alert-destructive hidden" role="alert" aria-live="assertive"></div>
+
+            <!-- Result Panel -->
+            <div id="resultCard" class="result-card hidden flex flex-col gap-2.5 pt-3" aria-live="polite">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="shadcn-badge badge-success" id="platformBadge"></div>
+                    <span class="shadcn-badge badge-outline font-mono uppercase" id="mediaTypeTag">MP4</span>
+                </div>
+
+                <p id="videoTitle" class="text-[13px] font-semibold leading-snug line-clamp-2 break-words text-foreground"></p>
+
+                <div id="thumbWrap" class="thumb-wrap hidden">
+                    <div class="skeleton w-full h-[160px]" id="thumbSkeleton" aria-hidden="true"></div>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                    <a id="downloadLink" href="#" class="btn btn-primary w-full h-11 no-underline cursor-pointer" download>
+                        <svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="7 10 12 15 17 10"/>
+                            <line x1="12" x2="12" y1="15" y2="3"/>
+                        </svg>
+                        <span id="downloadBtnText">Télécharger le fichier</span>
                     </a>
-                    <button type="button" id="copyLinkBtn" class="secondary-btn h-9 rounded-lg text-[11.5px] font-medium flex items-center justify-center gap-1.5 cursor-pointer" title="Copier le lien direct">
-                        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
-                            <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
-                        </svg>
-                        <span>Copier lien</span>
-                    </button>
+
+                    <div class="grid grid-cols-2 gap-1.5">
+                        <a id="previewLink" href="#" class="btn btn-outline btn-sm no-underline cursor-pointer" target="_blank" rel="noopener noreferrer" title="Ouvrir dans un nouvel onglet">
+                            <svg class="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                                <polyline points="15 3 21 3 21 9"/>
+                                <line x1="10" x2="21" y1="14" y2="3"/>
+                            </svg>
+                            <span>Ouvrir</span>
+                        </a>
+                        <button type="button" id="copyLinkBtn" class="btn btn-outline btn-sm cursor-pointer" title="Copier le lien direct">
+                            <svg class="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                            </svg>
+                            <span>Copier lien</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Multi-media Carousel -->
+                <div id="allMediaContainer" class="all-media-container hidden flex flex-col gap-1.5 pt-2.5">
+                    <span class="text-[10.5px] font-semibold text-muted-foreground uppercase tracking-wider">Médiathèque</span>
+                    <div id="allMediaList" class="flex flex-wrap gap-1.5"></div>
                 </div>
             </div>
 
-            <!-- Multi-media Carousel -->
-            <div id="allMediaContainer" class="all-media-container hidden flex flex-col gap-1.5 pt-2">
-                <span class="text-[11px] font-semibold muted-text uppercase tracking-wide">Médiathèque</span>
-                <div id="allMediaList" class="flex flex-wrap gap-1.5"></div>
+            <!-- Empty state hint when no history yet -->
+            <div id="emptyHint" class="empty-hint flex items-center justify-center gap-2 text-[11px] text-muted-foreground py-1">
+                <svg class="size-3.5 text-brand shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>
+                </svg>
+                <span>Extraction directe &amp; rapide — aucun compte requis</span>
             </div>
+
+            <!-- History Section -->
+            <section class="history-section hidden flex flex-col gap-2 pt-3" id="historyWrap">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+                        <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                            <path d="M3 3v5h5"/>
+                            <path d="M12 7v5l4 2"/>
+                        </svg>
+                        <span>Récents</span>
+                    </h2>
+                    <button type="button" id="clearHistoryBtn" class="btn btn-ghost btn-xs text-muted-foreground hover:text-destructive cursor-pointer" title="Vider l'historique" aria-label="Vider l'historique">
+                        <svg class="size-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+                        </svg>
+                        <span>Vider</span>
+                    </button>
+                </div>
+                <div class="grid grid-cols-4 gap-1.5" id="historyGallery"></div>
+            </section>
         </div>
 
-        <!-- Error Alert -->
-        <div id="errorMsg" class="error-msg hidden rounded-xl px-3 py-2.5 text-xs font-medium text-center" role="alert" aria-live="assertive"></div>
+        <div class="shadcn-separator" role="separator"></div>
 
-        <!-- Compact History -->
-        <section class="history-section hidden flex flex-col gap-2 pt-3" id="historyWrap">
-            <div class="flex items-center justify-between">
-                <h2 class="text-[11px] font-semibold uppercase tracking-wider muted-text">Récents</h2>
-                <button type="button" id="clearHistoryBtn" class="clear-history-btn text-[11px] font-medium px-2 py-1 rounded-md cursor-pointer" title="Vider l'historique" aria-label="Vider l'historique">Vider</button>
+        <!-- CardFooter -->
+        <footer class="px-4 py-2.5 sm:px-5 text-[10.5px] text-muted-foreground flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+                <svg class="size-3 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+                <span>Menma DLX · <strong class="text-brand font-semibold">Dr Djibi</strong></span>
             </div>
-            <div class="grid grid-cols-4 gap-1.5" id="historyGallery"></div>
-        </section>
-
-        <!-- Minimal Footer -->
-        <footer class="pt-1 text-center text-[10.5px] muted-text flex items-center justify-center gap-1.5">
-            <span>Menma DLX</span>
-            <span aria-hidden="true">·</span>
-            <span class="brand-accent font-semibold">Dr Djibi</span>
-            <span aria-hidden="true">·</span>
-            <span id="year"></span>
+            <span class="font-mono text-[10px]" id="year"></span>
         </footer>
     </main>
+
+    <!-- shadcn Sonner-style Toast Container -->
+    <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
 
     <script src="/app.js" defer></script>
     <script>

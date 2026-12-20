@@ -44,9 +44,28 @@ const ICONS = {
     paste: '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>',
     copy: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>',
     share: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>',
-    sun: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2m-15.66 6.66-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
-    moon: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
+    sun: '<svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2m-15.66 6.66-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
+    moon: '<svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
+    alert: '<svg class="size-4 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>',
 };
+
+// ── Toast notification shadcn-style ──────────────────────────────────
+function showToast(message, variant = 'default') {
+    const container = document.getElementById('toastContainer');
+    if (!container) return;
+    const toast = document.createElement('div');
+    toast.className = `shadcn-toast${variant === 'success' ? ' toast-success' : variant === 'error' ? ' toast-error' : ''}`;
+    const icon = variant === 'error' ? ICONS.alert : ICONS.check;
+    toast.innerHTML = `${icon}<span></span>`;
+    toast.querySelector('span').textContent = message;
+    container.appendChild(toast);
+    setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(6px)';
+        toast.style.transition = 'opacity 180ms ease, transform 180ms ease';
+        setTimeout(() => toast.remove(), 200);
+    }, 2400);
+}
 
 // ── Détection live de la plateforme ──────────────────────────────────
 const PLATFORM_ICONS = {
@@ -122,6 +141,7 @@ pasteBtn?.addEventListener('click', async () => {
             pasteBtn.innerHTML = ICONS.check;
             pasteBtn.setAttribute('title', 'Collé !');
             pasteBtn.setAttribute('aria-label', 'Lien collé depuis le presse-papier');
+            showToast('Lien collé', 'success');
             setTimeout(() => {
                 pasteBtn.innerHTML = ICONS.paste;
                 pasteBtn.setAttribute('title', 'Coller depuis le presse-papier');
@@ -183,8 +203,10 @@ function startProgress() {
 
     if (!wrap || !bar || !label) return;
 
+    const pctEl = document.getElementById('progressPct');
     wrap.classList.remove('hidden');
     bar.style.width = '10%';
+    if (pctEl) pctEl.textContent = '10%';
     label.textContent = 'Connexion au serveur…';
 
     const steps = [
@@ -197,6 +219,7 @@ function startProgress() {
         setTimeout(() => {
             if (!wrap.classList.contains('hidden')) {
                 bar.style.width = pct + '%';
+                if (pctEl) pctEl.textContent = pct + '%';
                 label.textContent = msg;
             }
         }, delay);
@@ -207,10 +230,12 @@ function finishProgress(success = true) {
     const wrap = document.getElementById('progressWrap');
     const bar = document.getElementById('progressBar');
     const label = document.getElementById('progressLabel');
+    const pctEl = document.getElementById('progressPct');
 
     if (!wrap || !bar || !label) return;
 
     bar.style.width = '100%';
+    if (pctEl) pctEl.textContent = success ? '100%' : '—';
     label.textContent = success ? 'Média prêt !' : 'Échec de l’extraction';
     setTimeout(() => {
         wrap.classList.add('hidden');
@@ -292,15 +317,21 @@ form?.addEventListener('submit', async (e) => {
                 videoTitle.textContent = cleanTitle;
             }
 
-            // Thumbnail dynamique (créé proprement sans balise vide statique)
+            // Thumbnail dynamique avec Skeleton loading
             if (data.thumbnail && data.thumbnail !== data.download_url && thumbWrap) {
-                thumbWrap.innerHTML = '';
+                thumbWrap.innerHTML = '<div class="skeleton w-full h-[155px]" aria-hidden="true"></div>';
+                thumbWrap.classList.remove('hidden');
                 const img = document.createElement('img');
-                img.className = 'thumb';
+                img.className = 'thumb hidden';
                 img.alt = `Aperçu de ${cleanTitle}`;
                 img.loading = 'lazy';
                 img.onload = () => {
-                    thumbWrap.classList.remove('hidden');
+                    thumbWrap.querySelector('.skeleton')?.remove();
+                    img.classList.remove('hidden');
+                };
+                img.onerror = () => {
+                    thumbWrap.innerHTML = '';
+                    thumbWrap.classList.add('hidden');
                 };
                 img.src = data.thumbnail;
                 thumbWrap.appendChild(img);
@@ -366,6 +397,7 @@ downloadLink?.addEventListener('click', async (e) => {
     if (downloadBtnText) {
         const original = downloadBtnText.textContent;
         downloadBtnText.textContent = 'Téléchargement…';
+        showToast('Téléchargement lancé', 'success');
         if (navigator.vibrate) navigator.vibrate(30);
 
         setTimeout(() => {
@@ -380,6 +412,7 @@ copyLinkBtn?.addEventListener('click', async () => {
     try {
         await navigator.clipboard.writeText(currentDownloadUrl);
         copyLinkBtn.innerHTML = `${ICONS.check}<span>Copié !</span>`;
+        showToast('Lien direct copié', 'success');
         setTimeout(() => {
             copyLinkBtn.innerHTML = `${ICONS.copy}<span>Copier lien</span>`;
         }, 2000);
@@ -392,9 +425,11 @@ copyLinkBtn?.addEventListener('click', async () => {
 function showError(msg) {
     if (navigator.vibrate) navigator.vibrate([80, 40, 80]);
     if (errorMsg) {
-        errorMsg.textContent = msg;
+        errorMsg.innerHTML = `${ICONS.alert}<span></span>`;
+        errorMsg.querySelector('span').textContent = msg;
         errorMsg.classList.remove('hidden');
     }
+    showToast(msg, 'error');
 }
 
 // ── Historique des téléchargements (LocalStorage) ────────────────────
@@ -416,15 +451,18 @@ function saveHistory(data, originalUrl) {
 function renderHistory() {
     const historyWrap = document.getElementById('historyWrap');
     const historyGallery = document.getElementById('historyGallery');
+    const emptyHint = document.getElementById('emptyHint');
     if (!historyWrap || !historyGallery) return;
 
     const history = JSON.parse(localStorage.getItem('menmaHistory') || '[]');
     if (history.length === 0) {
         historyWrap.classList.add('hidden');
+        emptyHint?.classList.remove('hidden');
         return;
     }
 
     historyWrap.classList.remove('hidden');
+    emptyHint?.classList.add('hidden');
     historyGallery.innerHTML = '';
 
     history.forEach(item => {
@@ -562,6 +600,7 @@ document.getElementById('shareAppBtn')?.addEventListener('click', async () => {
             const btn = document.getElementById('shareAppBtn');
             if (btn) {
                 btn.innerHTML = ICONS.check;
+                showToast('Lien de l’application copié', 'success');
                 setTimeout(() => { btn.innerHTML = ICONS.share; }, 2000);
             }
         }
