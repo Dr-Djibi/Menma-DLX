@@ -38,20 +38,30 @@ let currentDownloadUrl = '';
 let selectedQuality = 'hd';
 let selectedFormat = 'video';
 
+// ── Icônes SVG compactes (cohérentes avec la nouvelle UI) ────────────
+const ICONS = {
+    check: '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>',
+    paste: '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>',
+    copy: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>',
+    share: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>',
+    sun: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2m-15.66 6.66-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
+    moon: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
+};
+
 // ── Détection live de la plateforme ──────────────────────────────────
 const PLATFORM_ICONS = {
-    'youtube.com': { name: 'YouTube', icon: '▶️' },
-    'youtu.be': { name: 'YouTube', icon: '▶️' },
-    'tiktok.com': { name: 'TikTok', icon: '🎵' },
-    'instagram.com': { name: 'Instagram', icon: '📸' },
-    'facebook.com': { name: 'Facebook', icon: '👤' },
-    'fb.watch': { name: 'Facebook', icon: '👤' },
-    'twitter.com': { name: 'X / Twitter', icon: '🐦' },
-    'x.com': { name: 'X / Twitter', icon: '🐦' },
-    'pinterest.com': { name: 'Pinterest', icon: '📌' },
-    'pin.it': { name: 'Pinterest', icon: '📌' },
-    'spotify.com': { name: 'Spotify', icon: '🎧' },
-    'soundcloud.com': { name: 'SoundCloud', icon: '📻' },
+    'youtube.com': { name: 'YouTube', icon: 'YT' },
+    'youtu.be': { name: 'YouTube', icon: 'YT' },
+    'tiktok.com': { name: 'TikTok', icon: 'TT' },
+    'instagram.com': { name: 'Instagram', icon: 'IG' },
+    'facebook.com': { name: 'Facebook', icon: 'FB' },
+    'fb.watch': { name: 'Facebook', icon: 'FB' },
+    'twitter.com': { name: 'X / Twitter', icon: 'X' },
+    'x.com': { name: 'X / Twitter', icon: 'X' },
+    'pinterest.com': { name: 'Pinterest', icon: 'PIN' },
+    'pin.it': { name: 'Pinterest', icon: 'PIN' },
+    'spotify.com': { name: 'Spotify', icon: 'SP' },
+    'soundcloud.com': { name: 'SoundCloud', icon: 'SC' },
 };
 
 function detectPlatformFromUrl(val) {
@@ -71,7 +81,7 @@ urlInput?.addEventListener('input', () => {
     const detected = detectPlatformFromUrl(val);
     if (platformHint) {
         if (detected) {
-            platformHint.textContent = `✓ ${detected.icon} ${detected.name} détecté`;
+            platformHint.textContent = `${detected.name} détecté`;
             platformHint.classList.add('visible');
         } else {
             platformHint.textContent = '';
@@ -109,11 +119,11 @@ pasteBtn?.addEventListener('click', async () => {
             urlInput.dispatchEvent(new Event('input'));
             urlInput.focus();
 
-            pasteBtn.textContent = '✅';
+            pasteBtn.innerHTML = ICONS.check;
             pasteBtn.setAttribute('title', 'Collé !');
             pasteBtn.setAttribute('aria-label', 'Lien collé depuis le presse-papier');
             setTimeout(() => {
-                pasteBtn.textContent = '📋';
+                pasteBtn.innerHTML = ICONS.paste;
                 pasteBtn.setAttribute('title', 'Coller depuis le presse-papier');
                 pasteBtn.setAttribute('aria-label', 'Coller le lien depuis le presse-papier');
             }, 1500);
@@ -201,7 +211,7 @@ function finishProgress(success = true) {
     if (!wrap || !bar || !label) return;
 
     bar.style.width = '100%';
-    label.textContent = success ? '✅ Média prêt !' : '❌ Échec';
+    label.textContent = success ? 'Média prêt !' : 'Échec de l’extraction';
     setTimeout(() => {
         wrap.classList.add('hidden');
         bar.style.width = '0%';
@@ -266,9 +276,9 @@ form?.addEventListener('submit', async (e) => {
             saveHistory(data, rawUrl);
 
             // Badge plateforme
-            const platformInfo = detectPlatformFromUrl(rawUrl) || { name: data.platform || 'Média', icon: '🌐' };
+            const platformInfo = detectPlatformFromUrl(rawUrl) || { name: data.platform || 'Média', icon: 'DL' };
             if (platformBadge) {
-                platformBadge.textContent = `${platformInfo.icon} ${data.platform || platformInfo.name}`;
+                platformBadge.textContent = data.platform || platformInfo.name;
             }
 
             // Tag de format
@@ -328,7 +338,7 @@ form?.addEventListener('submit', async (e) => {
                     itemBtn.href = itemProxyUrl;
                     itemBtn.download = itemFilename;
                     itemBtn.className = 'media-item-btn';
-                    itemBtn.textContent = m.type === 'image' ? `🖼️ Image ${i + 1}` : `🎬 Vidéo ${i + 1}`;
+                    itemBtn.textContent = m.type === 'image' ? `Image ${i + 1}` : `Vidéo ${i + 1}`;
                     allMediaList.appendChild(itemBtn);
                 });
                 allMediaContainer.classList.remove('hidden');
@@ -355,7 +365,7 @@ form?.addEventListener('submit', async (e) => {
 downloadLink?.addEventListener('click', async (e) => {
     if (downloadBtnText) {
         const original = downloadBtnText.textContent;
-        downloadBtnText.textContent = '⚡ Téléchargement en cours…';
+        downloadBtnText.textContent = 'Téléchargement…';
         if (navigator.vibrate) navigator.vibrate(30);
 
         setTimeout(() => {
@@ -369,9 +379,9 @@ copyLinkBtn?.addEventListener('click', async () => {
     if (!currentDownloadUrl) return;
     try {
         await navigator.clipboard.writeText(currentDownloadUrl);
-        copyLinkBtn.textContent = '✅ Lien copié !';
+        copyLinkBtn.innerHTML = `${ICONS.check}<span>Copié !</span>`;
         setTimeout(() => {
-            copyLinkBtn.textContent = '📋 Copier le lien';
+            copyLinkBtn.innerHTML = `${ICONS.copy}<span>Copier lien</span>`;
         }, 2000);
     } catch {
         showError('Impossible d\'accéder au presse-papier.');
@@ -382,7 +392,7 @@ copyLinkBtn?.addEventListener('click', async () => {
 function showError(msg) {
     if (navigator.vibrate) navigator.vibrate([80, 40, 80]);
     if (errorMsg) {
-        errorMsg.textContent = '⚠️ ' + msg;
+        errorMsg.textContent = msg;
         errorMsg.classList.remove('hidden');
     }
 }
@@ -439,7 +449,7 @@ function renderHistory() {
             }
         });
 
-        const platformInfo = detectPlatformFromUrl(item.originalUrl) || { icon: '🌐' };
+        const platformInfo = detectPlatformFromUrl(item.originalUrl) || { icon: 'DL' };
 
         card.innerHTML = `
             <div class="history-platform">${platformInfo.icon}</div>
@@ -458,15 +468,18 @@ document.getElementById('clearHistoryBtn')?.addEventListener('click', () => {
 
 // ── Thème Clair / Sombre ─────────────────────────────────────────────
 const themeToggle = document.getElementById('themeToggle');
+const metaThemeColor = document.getElementById('metaThemeColor');
 const savedTheme = localStorage.getItem('menmaTheme');
 if (savedTheme === 'light') {
     document.body.classList.add('light-mode');
-    if (themeToggle) themeToggle.textContent = '🌙';
+    if (themeToggle) themeToggle.innerHTML = ICONS.moon;
+    if (metaThemeColor) metaThemeColor.setAttribute('content', '#f4f4f5');
 }
 
 themeToggle?.addEventListener('click', () => {
     const isLight = document.body.classList.toggle('light-mode');
-    if (themeToggle) themeToggle.textContent = isLight ? '🌙' : '☀️';
+    if (themeToggle) themeToggle.innerHTML = isLight ? ICONS.moon : ICONS.sun;
+    if (metaThemeColor) metaThemeColor.setAttribute('content', isLight ? '#f4f4f5' : '#09090b');
     localStorage.setItem('menmaTheme', isLight ? 'light' : 'dark');
     if (navigator.vibrate) navigator.vibrate(25);
 });
@@ -506,7 +519,7 @@ async function checkClipboardForUrl() {
 
         bannerUrl = url;
         if (clipboardBannerText) {
-            clipboardBannerText.textContent = `${detected.icon} ${detected.name} détecté`;
+            clipboardBannerText.textContent = `${detected.name} détecté`;
         }
         clipboardBanner?.classList.remove('hidden');
         setTimeout(() => clipboardBanner?.classList.add('visible'), 20);
@@ -537,8 +550,8 @@ document.addEventListener('visibilitychange', () => {
 // ── Bouton Partager ──────────────────────────────────────────────────
 document.getElementById('shareAppBtn')?.addEventListener('click', async () => {
     const shareData = {
-        title: 'OmniDL — Téléchargeur Média Universel',
-        text: 'Télécharge tes vidéos TikTok, YouTube, Instagram en haute qualité en 1 clic 🔥',
+        title: 'Menma DLX — Téléchargeur Média',
+        text: 'Télécharge tes vidéos TikTok, YouTube, Instagram en haute qualité en 1 clic.',
         url: window.location.origin
     };
     try {
@@ -548,8 +561,8 @@ document.getElementById('shareAppBtn')?.addEventListener('click', async () => {
             await navigator.clipboard.writeText(shareData.url);
             const btn = document.getElementById('shareAppBtn');
             if (btn) {
-                btn.textContent = '✅';
-                setTimeout(() => { btn.textContent = '🔗'; }, 2000);
+                btn.innerHTML = ICONS.check;
+                setTimeout(() => { btn.innerHTML = ICONS.share; }, 2000);
             }
         }
     } catch {}
@@ -564,7 +577,7 @@ function launchConfetti() {
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
 
-    const colors = ['#4f46e5', '#e11d48', '#10b981', '#f59e0b', '#3b82f6'];
+    const colors = ['#10b981', '#14b8a6', '#34d399', '#2dd4bf', '#fafafa'];
     const particles = Array.from({ length: 70 }, () => ({
         x: Math.random() * canvas.width,
         y: -10,
